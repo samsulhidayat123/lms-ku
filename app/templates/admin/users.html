@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Kelola User - LMS Project.78{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('admin.dashboard') }}">📊 Dashboard</a>
+    <a href="{{ url_for('admin.users') }}" class="active">👥 Kelola User</a>
+    <a href="{{ url_for('admin.tambah_user') }}">➕ Tambah User</a>
+    <a href="{{ url_for('admin.materi') }}">📚 Kelola Materi</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:center;">
+    <div>
+        <h1>👥 Kelola User</h1>
+        <p>Lihat, edit, dan hapus semua akun pengguna.</p>
+    </div>
+    <a href="{{ url_for('admin.tambah_user') }}" class="btn-primary">➕ Tambah User</a>
+</div>
+
+<div class="card" style="margin-bottom:20px;">
+    <form method="GET" style="display:flex;gap:12px;align-items:center;">
+        <input type="text" name="search" value="{{ search }}" placeholder="Cari nama / username..."
+            style="flex:1;padding:9px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.92rem;outline:none;">
+        <select name="role" style="padding:9px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.92rem;outline:none;background:white;">
+            <option value="">Semua Role</option>
+            <option value="admin"  {% if role=='admin'  %}selected{% endif %}>Admin</option>
+            <option value="guru"   {% if role=='guru'   %}selected{% endif %}>Guru</option>
+            <option value="siswa"  {% if role=='siswa'  %}selected{% endif %}>Siswa</option>
+        </select>
+        <button type="submit" class="btn-primary">🔍 Filter</button>
+        <a href="{{ url_for('admin.users') }}" class="btn-primary" style="background:#64748b;">Reset</a>
+    </form>
+</div>
+
+<div class="card">
+    <div style="margin-bottom:14px;color:#64748b;font-size:0.9rem;">{{ all_users|length }} user ditemukan</div>
+    {% if all_users %}
+    <table>
+        <thead>
+            <tr><th>#</th><th>Nama</th><th>Username</th><th>Email</th><th>Role</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+            {% for u in all_users %}
+            <tr>
+                <td style="color:#94a3b8;">{{ loop.index }}</td>
+                <td style="font-weight:600;">{{ u.fullname or '-' }}</td>
+                <td style="color:#64748b;">@{{ u.username }}</td>
+                <td style="color:#64748b;font-size:0.88rem;">{{ u.email }}</td>
+                <td>
+                    {% if u.role == 'admin' %}
+                        <span style="background:#fef3c7;color:#d97706;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:600;">ADMIN</span>
+                    {% elif u.role == 'guru' %}
+                        <span style="background:#dbeafe;color:#1d4ed8;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:600;">GURU</span>
+                    {% else %}
+                        <span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:600;">SISWA</span>
+                    {% endif %}
+                </td>
+                <td style="display:flex;gap:8px;">
+                    <a href="{{ url_for('admin.edit_user', user_id=u.id) }}"
+                        style="background:#f1f5f9;color:#374151;padding:6px 12px;border-radius:8px;font-size:0.82rem;text-decoration:none;font-weight:600;">✏️ Edit</a>
+                    {% if u.id != current_user.id %}
+                    <form method="POST" action="{{ url_for('admin.hapus_user', user_id=u.id) }}"
+                        onsubmit="return confirm('Hapus akun {{ u.username }}?')">
+                        <button type="submit" style="background:#fef2f2;color:#dc2626;padding:6px 12px;border-radius:8px;font-size:0.82rem;border:none;cursor:pointer;font-weight:600;">🗑️ Hapus</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><div class="icon">👤</div><p>Tidak ada user ditemukan.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

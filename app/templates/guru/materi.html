@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Kelola Materi - LMS Project.78{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('guru.dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('guru.daftar_materi') }}" class="active">📖 Kelola Materi</a>
+    <a href="{{ url_for('guru.daftar_kuis') }}">📝 Kuis</a>
+    <a href="{{ url_for('guru.lihat_nilai') }}">📊 Nilai Siswa</a>
+    <a href="{{ url_for('guru.daftar_siswa') }}">👥 Data Siswa</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📖 Kelola Materi</h1>
+    <p>Upload dan kelola materi pembelajaran.</p>
+</div>
+
+<div class="card" style="margin-bottom:24px;">
+    <h2 style="font-size:1rem;font-weight:700;margin-bottom:16px;">+ Upload Materi Baru</h2>
+    <form method="POST" action="{{ url_for('guru.upload_materi') }}" enctype="multipart/form-data">
+        <div style="margin-bottom:14px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Judul Materi</label>
+            <input type="text" name="title" placeholder="Contoh: Bab 1 - Pengenalan Algoritma" required
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:14px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Deskripsi</label>
+            <textarea name="description" rows="3" placeholder="Deskripsi singkat materi..."
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;resize:vertical;"></textarea>
+        </div>
+        <div style="margin-bottom:20px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Upload File <span style="color:#94a3b8;font-weight:400;">(PDF, PPT, Word, Gambar, Video)</span></label>
+            <input type="file" name="file" accept=".pdf,.pptx,.docx,.png,.jpg,.mp4"
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.9rem;box-sizing:border-box;background:white;">
+        </div>
+        <button type="submit" class="btn-primary">📤 Upload Materi</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2 style="font-size:1rem;font-weight:700;margin-bottom:16px;">Daftar Materi</h2>
+    {% if courses %}
+    <table>
+        <thead><tr><th>#</th><th>Judul</th><th>File</th><th>Dibuat</th><th>Aksi</th></tr></thead>
+        <tbody>
+            {% for c in courses %}
+            <tr>
+                <td style="color:#94a3b8;">{{ loop.index }}</td>
+                <td>
+                    <div style="font-weight:600;">{{ c.title }}</div>
+                    <div style="color:#64748b;font-size:0.85rem;">{{ c.description or '-' }}</div>
+                </td>
+                <td>
+                    {% if c.file_url %}
+                        <a href="{{ url_for('static', filename=c.file_url) }}" target="_blank"
+                            style="color:#3b82f6;font-size:0.85rem;text-decoration:none;">📎 Lihat File</a>
+                    {% else %}
+                        <span style="color:#94a3b8;font-size:0.85rem;">-</span>
+                    {% endif %}
+                </td>
+                <td style="color:#94a3b8;font-size:0.85rem;">{{ c.created_at.strftime('%d %b %Y') }}</td>
+                <td style="display:flex;gap:8px;">
+                    <a href="{{ url_for('guru.buat_kuis', course_id=c.id) }}"
+                        style="background:#dbeafe;color:#1d4ed8;padding:6px 12px;border-radius:8px;font-size:0.82rem;text-decoration:none;font-weight:600;">📝 Buat Kuis</a>
+                    <form method="POST" action="{{ url_for('guru.hapus_materi', course_id=c.id) }}"
+                        onsubmit="return confirm('Hapus materi ini?')">
+                        <button type="submit" style="background:#fef2f2;color:#dc2626;padding:6px 12px;border-radius:8px;font-size:0.82rem;border:none;cursor:pointer;font-weight:600;">🗑️ Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><div class="icon">📭</div><p>Belum ada materi.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LMS Project.78</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; min-height: 100vh; display: flex; }
+
+        /* Left Panel */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #00c6a7 0%, #0097a7 40%, #1a237e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            top: -100px; left: -100px;
+        }
+        .left-panel::after {
+            content: '';
+            position: absolute;
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            bottom: -80px; right: -80px;
+        }
+        .left-panel .brand { color: white; text-align: center; z-index: 1; }
+        .left-panel .brand .logo { font-size: 3.5rem; margin-bottom: 16px; }
+        .left-panel .brand h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+        .left-panel .brand p { font-size: 1rem; opacity: 0.85; max-width: 300px; line-height: 1.6; }
+
+        .features { margin-top: 48px; z-index: 1; width: 100%; max-width: 340px; }
+        .feature-item { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: rgba(255,255,255,0.12); border-radius: 14px; margin-bottom: 12px; backdrop-filter: blur(10px); }
+        .feature-item .icon { font-size: 1.6rem; }
+        .feature-item .text { color: white; }
+        .feature-item .text div:first-child { font-weight: 700; font-size: 0.95rem; }
+        .feature-item .text div:last-child { font-size: 0.82rem; opacity: 0.8; margin-top: 2px; }
+
+        /* Right Panel */
+        .right-panel {
+            width: 480px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 48px;
+        }
+        .right-panel .greeting { margin-bottom: 32px; }
+        .right-panel .greeting h2 { font-size: 1.8rem; font-weight: 800; color: #1a237e; margin-bottom: 6px; }
+        .right-panel .greeting p { color: #64748b; font-size: 0.95rem; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; color: #374151; margin-bottom: 8px; font-size: 0.9rem; }
+        .form-group input {
+            width: 100%; padding: 13px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .form-group input:focus { border-color: #00c6a7; }
+
+        .btn-login {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #00c6a7, #0097a7);
+            color: white; border: none;
+            border-radius: 12px;
+            font-size: 1rem; font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+        .btn-login:hover { opacity: 0.9; }
+
+        .alert { padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; }
+        .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; }
+
+        .footer-text { text-align: center; margin-top: 24px; color: #94a3b8; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .left-panel { display: none; }
+            .right-panel { width: 100%; padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Left Panel -->
+    <div class="left-panel">
+        <div class="brand">
+            <div class="logo">📚</div>
+            <h1>LMS Project.78</h1>
+            <p>Platform belajar online terbaik untuk siswa dan guru Indonesia</p>
+        </div>
+        <div class="features">
+            <div class="feature-item">
+                <div class="icon">🎯</div>
+                <div class="text">
+                    <div>Belajar Kapan Saja</div>
+                    <div>Akses materi 24 jam penuh</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="icon">📝</div>
+                <div class="text">
+                    <div>Kuis Interaktif</div>
+                    <div>Uji pemahaman dengan kuis</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="icon">🏆</div>
+                <div class="text">
+                    <div>Leaderboard</div>
+                    <div>Bersaing dan raih prestasi</div>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="icon">📊</div>
+                <div class="text">
+                    <div>Pantau Perkembangan</div>
+                    <div>Nilai & statistik real-time</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+        <div class="greeting">
+            <h2>Selamat Datang!</h2>
+            <p>Masuk ke akun kamu untuk mulai belajar</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Masukkan username kamu" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Masukkan password kamu" required>
+            </div>
+            <button type="submit" class="btn-login">MASUK SEKARANG →</button>
+        </form>
+
+        <div class="footer-text">
+            © 2026 <PROJECT class="BY SOEL"></PROJECT> · All rights reserved
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }} - LMS Project.78{% endblock %}
+{% block page_title %}{{ quiz.title }}{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('siswa.dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('siswa.daftar_materi') }}">📖 Materi</a>
+    <a href="{{ url_for('siswa.daftar_kuis') }}" class="active">📝 Kuis</a>
+    <a href="{{ url_for('siswa.hasil_kuis') }}">📊 Hasil Kuis</a>
+{% endblock %}
+
+{% block content %}
+<!-- Header Kuis -->
+<div style="background:linear-gradient(135deg,#00c6a7,#0097a7);border-radius:16px;padding:24px 28px;margin-bottom:24px;color:white;">
+    <div style="font-size:0.88rem;opacity:0.85;margin-bottom:4px;">📚 {{ quiz.course.title }}</div>
+    <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">{{ quiz.title }}</h1>
+    <div style="display:flex;gap:20px;font-size:0.88rem;opacity:0.85;">
+        <span>📝 {{ quiz.questions|length }} soal</span>
+        <span>⏱️ Kerjakan dengan teliti</span>
+    </div>
+</div>
+
+<form method="POST">
+    {% for q in quiz.questions %}
+    <div class="card" style="margin-bottom:16px;border-left:4px solid #00c6a7;">
+        <div style="display:flex;gap:14px;margin-bottom:18px;">
+            <div style="background:linear-gradient(135deg,#00c6a7,#0097a7);color:white;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.9rem;flex-shrink:0;">{{ loop.index }}</div>
+            <div style="font-weight:600;color:#1e293b;font-size:1rem;line-height:1.5;">{{ q.text }}</div>
+        </div>
+        {% for opt, label in [('a','A'),('b','B'),('c','C'),('d','D')] %}
+        <label style="display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid #e2e8f0;border-radius:12px;margin-bottom:8px;cursor:pointer;transition:all 0.2s;"
+            onmouseover="this.style.borderColor='#00c6a7';this.style.background='#f0fdf4'"
+            onmouseout="this.style.borderColor='#e2e8f0';this.style.background='white'">
+            <input type="radio" name="jawaban_{{ q.id }}" value="{{ opt }}" required style="width:18px;height:18px;accent-color:#00c6a7;">
+            <span style="background:linear-gradient(135deg,#00c6a7,#0097a7);color:white;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;">{{ label }}</span>
+            <span style="color:#374151;font-size:0.95rem;">{{ q['option_' + opt] }}</span>
+        </label>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div style="display:flex;gap:12px;margin-top:8px;">
+        <button type="submit" class="btn-primary" onclick="return confirm('Yakin mau submit? Jawaban tidak bisa diubah setelah submit.')">
+            ✅ Submit Jawaban
+        </button>
+        <a href="{{ url_for('siswa.daftar_kuis') }}" class="btn-secondary">Batal</a>
+    </div>
+</form>
+{% endblock %}

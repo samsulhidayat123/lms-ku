@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin - LMS Project.78{% endblock %}
+{% block page_title %}Super Admin Dashboard{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('admin.dashboard') }}" class="active">📊 Dashboard</a>
+    <a href="{{ url_for('admin.users') }}">👥 Kelola User</a>
+    <a href="{{ url_for('admin.tambah_user') }}">➕ Tambah User</a>
+    <a href="{{ url_for('admin.materi') }}">📚 Kelola Materi</a>
+    <a href="{{ url_for('admin.leaderboard') }}">🏆 Leaderboard</a>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<div style="background:linear-gradient(135deg,#1a237e 0%,#0097a7 100%);border-radius:20px;padding:32px 36px;margin-bottom:28px;position:relative;overflow:hidden;">
+    <div style="position:absolute;width:300px;height:300px;background:rgba(255,255,255,0.05);border-radius:50%;top:-100px;right:-60px;"></div>
+    <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+            <div style="color:rgba(255,255,255,0.8);font-size:0.9rem;margin-bottom:6px;">Full Control Mode ⚡</div>
+            <h1 style="color:white;font-size:1.7rem;font-weight:800;margin-bottom:6px;">{{ user.fullname or user.username }}</h1>
+            <p style="color:rgba(255,255,255,0.8);font-size:0.92rem;">Monitor dan kelola seluruh aktivitas LMS.</p>
+        </div>
+        <span style="background:rgba(255,255,255,0.15);color:white;padding:8px 20px;border-radius:99px;font-size:0.85rem;font-weight:700;backdrop-filter:blur(10px);">🛡️ SUPER ADMIN</span>
+    </div>
+</div>
+
+<!-- Stats 4 kolom -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:28px;">
+    <div class="stat-card" style="border-color:#00c6a7;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+                <div style="font-size:1.8rem;font-weight:800;color:#1e293b;">{{ total_user }}</div>
+                <div style="color:#64748b;font-size:0.88rem;margin-top:4px;">Total User</div>
+            </div>
+            <div style="background:#e6faf7;padding:10px;border-radius:10px;font-size:1.4rem;">👤</div>
+        </div>
+    </div>
+    <div class="stat-card" style="border-color:#3b82f6;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+                <div style="font-size:1.8rem;font-weight:800;color:#1e293b;">{{ total_guru }}</div>
+                <div style="color:#64748b;font-size:0.88rem;margin-top:4px;">Total Guru</div>
+            </div>
+            <div style="background:#dbeafe;padding:10px;border-radius:10px;font-size:1.4rem;">🧑‍🏫</div>
+        </div>
+    </div>
+    <div class="stat-card" style="border-color:#f59e0b;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+                <div style="font-size:1.8rem;font-weight:800;color:#1e293b;">{{ total_siswa }}</div>
+                <div style="color:#64748b;font-size:0.88rem;margin-top:4px;">Total Siswa</div>
+            </div>
+            <div style="background:#fef3c7;padding:10px;border-radius:10px;font-size:1.4rem;">🎒</div>
+        </div>
+    </div>
+    <div class="stat-card" style="border-color:#8b5cf6;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+                <div style="font-size:1.8rem;font-weight:800;color:#1e293b;">{{ total_materi }}</div>
+                <div style="color:#64748b;font-size:0.88rem;margin-top:4px;">Total Materi</div>
+            </div>
+            <div style="background:#ede9fe;padding:10px;border-radius:10px;font-size:1.4rem;">📚</div>
+        </div>
+    </div>
+</div>
+
+<!-- Grafik + Leaderboard -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;">
+    <div class="card">
+        <h2 style="font-size:1rem;font-weight:700;color:#1e293b;margin-bottom:16px;">📈 Materi per Guru</h2>
+        <canvas id="grafik" height="200"></canvas>
+    </div>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h2 style="font-size:1rem;font-weight:700;color:#1e293b;">🏆 Top Siswa</h2>
+            <a href="{{ url_for('admin.leaderboard') }}" style="color:#00c6a7;font-size:0.85rem;text-decoration:none;font-weight:600;">Lihat semua →</a>
+        </div>
+        {% if leaderboard %}
+        <table>
+            <thead><tr><th>#</th><th>Siswa</th><th>Rata-rata</th><th>Kuis</th></tr></thead>
+            <tbody>
+                {% for row in leaderboard %}
+                <tr>
+                    <td>
+                        {% if loop.index == 1 %}🥇
+                        {% elif loop.index == 2 %}🥈
+                        {% elif loop.index == 3 %}🥉
+                        {% else %}<span style="color:#94a3b8;">{{ loop.index }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="font-weight:600;">{{ row[0] or row[1] }}</td>
+                    <td><span style="background:#e6faf7;color:#0097a7;padding:3px 10px;border-radius:99px;font-weight:700;font-size:0.85rem;">{{ '%.1f'|format(row[2]) }}</span></td>
+                    <td style="color:#64748b;">{{ row[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><div class="icon">📭</div><p>Belum ada data nilai.</p></div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<h2 style="font-size:1rem;font-weight:700;color:#1e293b;margin-bottom:14px;">⚡ Aksi Cepat</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;">
+    <a href="{{ url_for('admin.tambah_user') }}" style="text-decoration:none;">
+        <div style="background:linear-gradient(135deg,#00c6a7,#0097a7);color:white;border-radius:14px;padding:20px;text-align:center;transition:opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
+            <div style="font-size:2rem;margin-bottom:8px;">➕</div>
+            <div style="font-weight:700;font-size:0.88rem;">Tambah User</div>
+        </div>
+    </a>
+    <a href="{{ url_for('admin.users') }}" style="text-decoration:none;">
+        <div style="background:linear-gradient(135deg,#3b82f6,#6366f1);color:white;border-radius:14px;padding:20px;text-align:center;transition:opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
+            <div style="font-size:2rem;margin-bottom:8px;">👥</div>
+            <div style="font-weight:700;font-size:0.88rem;">Kelola User</div>
+        </div>
+    </a>
+    <a href="{{ url_for('admin.materi') }}" style="text-decoration:none;">
+        <div style="background:linear-gradient(135deg,#f59e0b,#d97706);color:white;border-radius:14px;padding:20px;text-align:center;transition:opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
+            <div style="font-size:2rem;margin-bottom:8px;">📚</div>
+            <div style="font-weight:700;font-size:0.88rem;">Kelola Materi</div>
+        </div>
+    </a>
+    <a href="{{ url_for('admin.leaderboard') }}" style="text-decoration:none;">
+        <div style="background:linear-gradient(135deg,#8b5cf6,#ec4899);color:white;border-radius:14px;padding:20px;text-align:center;transition:opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
+            <div style="font-size:2rem;margin-bottom:8px;">🏆</div>
+            <div style="font-weight:700;font-size:0.88rem;">Leaderboard</div>
+        </div>
+    </a>
+</div>
+
+<!-- Recent Tables -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h2 style="font-size:1rem;font-weight:700;color:#1e293b;">👥 User Terbaru</h2>
+            <a href="{{ url_for('admin.users') }}" style="color:#00c6a7;font-size:0.85rem;text-decoration:none;font-weight:600;">Lihat semua →</a>
+        </div>
+        <table>
+            <thead><tr><th>Nama</th><th>Role</th></tr></thead>
+            <tbody>
+                {% for u in recent_users %}
+                <tr>
+                    <td>
+                        <div style="font-weight:600;">{{ u.fullname or u.username }}</div>
+                        <div style="font-size:0.8rem;color:#94a3b8;">@{{ u.username }}</div>
+                    </td>
+                    <td>
+                        {% if u.role == 'admin' %}
+                            <span style="background:#fef3c7;color:#d97706;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:600;">ADMIN</span>
+                        {% elif u.role == 'guru' %}
+                            <span style="background:#dbeafe;color:#1d4ed8;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:600;">GURU</span>
+                        {% else %}
+                            <span style="background:#e6faf7;color:#0097a7;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:600;">SISWA</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h2 style="font-size:1rem;font-weight:700;color:#1e293b;">📚 Materi Terbaru</h2>
+            <a href="{{ url_for('admin.materi') }}" style="color:#00c6a7;font-size:0.85rem;text-decoration:none;font-weight:600;">Lihat semua →</a>
+        </div>
+        {% if recent_materi %}
+        <table>
+            <thead><tr><th>Judul</th><th>Guru</th></tr></thead>
+            <tbody>
+                {% for m in recent_materi %}
+                <tr>
+                    <td style="font-weight:600;">{{ m.title }}</td>
+                    <td style="color:#64748b;font-size:0.85rem;">{{ m.teacher.fullname or m.teacher.username if m.teacher else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><div class="icon">📭</div><p>Belum ada materi.</p></div>
+        {% endif %}
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+const ctx = document.getElementById('grafik').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ grafik_labels|safe }},
+        datasets: [{
+            label: 'Jumlah Materi',
+            data: {{ grafik_data|safe }},
+            backgroundColor: ['#00c6a7','#3b82f6','#f59e0b','#8b5cf6','#ef4444','#10b981'],
+            borderRadius: 8,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+</script>
+{% endblock %}

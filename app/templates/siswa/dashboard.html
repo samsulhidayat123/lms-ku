@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - LMS Project.78{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('siswa.dashboard') }}" class="active">🏠 Dashboard</a>
+    <a href="{{ url_for('siswa.daftar_materi') }}">📖 Materi</a>
+    <a href="{{ url_for('siswa.daftar_kuis') }}">📝 Kuis</a>
+    <a href="{{ url_for('siswa.hasil_kuis') }}">📊 Hasil Kuis</a>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div style="background:linear-gradient(135deg,#00c6a7 0%,#0097a7 50%,#1a237e 100%);border-radius:20px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden;">
+    <div style="position:absolute;width:250px;height:250px;background:rgba(255,255,255,0.06);border-radius:50%;top:-80px;right:-60px;"></div>
+    <div style="position:absolute;width:150px;height:150px;background:rgba(255,255,255,0.06);border-radius:50%;bottom:-40px;right:120px;"></div>
+    <div style="position:relative;z-index:1;">
+        <div style="font-size:0.9rem;color:rgba(255,255,255,0.8);margin-bottom:6px;">Selamat datang kembali 👋</div>
+        <h1 style="color:white;font-size:1.8rem;font-weight:800;margin-bottom:8px;">Hi, {{ user.fullname or user.username }}!</h1>
+        <p style="color:rgba(255,255,255,0.85);font-size:0.95rem;margin-bottom:24px;">Mau belajar apa hari ini?</p>
+
+        <!-- Search Bar -->
+        <form method="GET" action="{{ url_for('siswa.daftar_materi') }}" style="display:flex;gap:12px;max-width:520px;">
+            <div style="flex:1;background:white;border-radius:12px;display:flex;align-items:center;padding:0 16px;gap:10px;">
+                <span style="font-size:1.1rem;">🔍</span>
+                <input type="text" name="search" placeholder="Coba cari materi belajarmu di sini..."
+                    style="border:none;outline:none;padding:13px 0;font-size:0.95rem;width:100%;color:#374151;">
+            </div>
+            <button type="submit"
+                style="background:white;color:#0097a7;padding:13px 24px;border-radius:12px;border:none;font-weight:700;cursor:pointer;font-size:0.95rem;white-space:nowrap;">
+                Cari
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Stat Cards -->
+<div class="stat-grid" style="margin-bottom:28px;">
+    <div class="stat-card" style="border-color:#00c6a7;">
+        <div style="font-size:2rem;margin-bottom:8px;">📚</div>
+        <div style="font-size:1.8rem;font-weight:700;color:#1e293b;">{{ total_materi }}</div>
+        <div style="color:#64748b;font-size:0.9rem;">Materi Tersedia</div>
+    </div>
+    <div class="stat-card" style="border-color:#f59e0b;">
+        <div style="font-size:2rem;margin-bottom:8px;">📝</div>
+        <div style="font-size:1.8rem;font-weight:700;color:#1e293b;">{{ total_kuis }}</div>
+        <div style="color:#64748b;font-size:0.9rem;">Total Kuis</div>
+    </div>
+    <div class="stat-card" style="border-color:#10b981;">
+        <div style="font-size:2rem;margin-bottom:8px;">✅</div>
+        <div style="font-size:1.8rem;font-weight:700;color:#1e293b;">{{ total_selesai }}</div>
+        <div style="color:#64748b;font-size:0.9rem;">Kuis Selesai</div>
+    </div>
+</div>
+
+<!-- Quick Access -->
+<h2 style="font-size:1.1rem;font-weight:700;color:#1e293b;margin-bottom:16px;">⚡ Akses Cepat</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;">
+    <a href="{{ url_for('siswa.daftar_materi') }}" style="text-decoration:none;">
+        <div style="background:white;border-radius:16px;padding:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size:2.2rem;margin-bottom:10px;">📖</div>
+            <div style="font-weight:700;color:#1e293b;font-size:0.9rem;">Materi</div>
+            <div style="color:#64748b;font-size:0.8rem;margin-top:4px;">Belajar sekarang</div>
+        </div>
+    </a>
+    <a href="{{ url_for('siswa.daftar_kuis') }}" style="text-decoration:none;">
+        <div style="background:white;border-radius:16px;padding:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size:2.2rem;margin-bottom:10px;">📝</div>
+            <div style="font-weight:700;color:#1e293b;font-size:0.9rem;">Kuis</div>
+            <div style="color:#64748b;font-size:0.8rem;margin-top:4px;">Uji kemampuan</div>
+        </div>
+    </a>
+    <a href="{{ url_for('siswa.hasil_kuis') }}" style="text-decoration:none;">
+        <div style="background:white;border-radius:16px;padding:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size:2.2rem;margin-bottom:10px;">📊</div>
+            <div style="font-weight:700;color:#1e293b;font-size:0.9rem;">Nilai</div>
+            <div style="color:#64748b;font-size:0.8rem;margin-top:4px;">Lihat hasil kuis</div>
+        </div>
+    </a>
+    <a href="{{ url_for('siswa.daftar_kuis') }}" style="text-decoration:none;">
+        <div style="background:white;border-radius:16px;padding:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size:2.2rem;margin-bottom:10px;">🏆</div>
+            <div style="font-weight:700;color:#1e293b;font-size:0.9rem;">Tantangan</div>
+            <div style="color:#64748b;font-size:0.8rem;margin-top:4px;">Kuis belum selesai</div>
+        </div>
+    </a>
+</div>
+
+<!-- Materi Terbaru -->
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+    <h2 style="font-size:1.1rem;font-weight:700;color:#1e293b;">📚 Materi Terbaru</h2>
+    <a href="{{ url_for('siswa.daftar_materi') }}" style="color:#00c6a7;font-size:0.9rem;text-decoration:none;font-weight:600;">Lihat semua →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;">
+    {% if courses %}
+        {% for course in courses[:4] %}
+        {% set icons = ['🧮','📐','🔬','📖','🌍','🎨','💻','📜'] %}
+        <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.08);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="background:linear-gradient(135deg,#00c6a7,#0097a7);padding:24px;text-align:center;font-size:2.5rem;">
+                {{ icons[loop.index0 % icons|length] }}
+            </div>
+            <div style="padding:16px;">
+                <div style="font-weight:700;color:#1e293b;margin-bottom:6px;font-size:0.95rem;">{{ course.title }}</div>
+                <div style="color:#64748b;font-size:0.82rem;margin-bottom:12px;">{{ course.description[:60] ~ '...' if course.description and course.description|length > 60 else (course.description or 'Tidak ada deskripsi') }}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:0.78rem;color:#94a3b8;">👨‍🏫 {{ course.teacher.fullname or course.teacher.username if course.teacher else '-' }}</span>
+                    {% if course.file_url %}
+                    <a href="{{ url_for('static', filename=course.file_url) }}" target="_blank"
+                        style="background:#e6faf7;color:#00c6a7;padding:4px 10px;border-radius:8px;font-size:0.78rem;text-decoration:none;font-weight:600;">📎 Buka</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8;">
+            <div style="font-size:3rem;margin-bottom:12px;">📭</div>
+            <p>Belum ada materi. Tunggu update dari guru!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

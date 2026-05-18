@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Tambah User - LMS Project.78{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('admin.dashboard') }}">📊 Dashboard</a>
+    <a href="{{ url_for('admin.users') }}">👥 Kelola User</a>
+    <a href="{{ url_for('admin.tambah_user') }}" class="active">➕ Tambah User</a>
+    <a href="{{ url_for('admin.materi') }}">📚 Kelola Materi</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>➕ Tambah User Baru</h1>
+    <p>Buat akun guru, siswa, atau admin baru.</p>
+</div>
+
+<div class="card" style="max-width:520px;">
+    <form method="POST">
+        <div style="margin-bottom:16px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Nama Lengkap</label>
+            <input type="text" name="fullname" placeholder="Contoh: Budi Santoso" required
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:16px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Username</label>
+            <input type="text" name="username" placeholder="Contoh: budi_guru" required
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:16px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Email</label>
+            <input type="email" name="email" placeholder="Contoh: budi@sekolah.id" required
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:16px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Role</label>
+            <select name="role" required style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;background:white;box-sizing:border-box;">
+                <option value="">-- Pilih Role --</option>
+                <option value="guru">🧑‍🏫 Guru</option>
+                <option value="siswa">🎒 Siswa</option>
+                <option value="admin">🛡️ Admin</option>
+            </select>
+        </div>
+        <div style="margin-bottom:24px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Password</label>
+            <input type="password" name="password" placeholder="Minimal 6 karakter" required
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;">
+        </div>
+        <div style="display:flex;gap:12px;">
+            <button type="submit" class="btn-primary">✅ Simpan User</button>
+            <a href="{{ url_for('admin.users') }}" class="btn-primary" style="background:#64748b;">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Daftar Kuis - LMS Project.78{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('guru.dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('guru.daftar_materi') }}">📖 Kelola Materi</a>
+    <a href="{{ url_for('guru.daftar_kuis') }}" class="active">📝 Kuis</a>
+    <a href="{{ url_for('guru.lihat_nilai') }}">📊 Nilai Siswa</a>
+    <a href="{{ url_for('guru.daftar_siswa') }}">👥 Data Siswa</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📝 Daftar Kuis</h1>
+    <p>Semua kuis dari materi yang kamu buat.</p>
+</div>
+
+{% for course in courses %}
+    {% if course.quizzes %}
+    <div class="card" style="margin-bottom:20px;">
+        <h2 style="font-size:1rem;font-weight:700;color:#1e293b;margin-bottom:16px;">📚 {{ course.title }}</h2>
+        <table>
+            <thead><tr><th>#</th><th>Judul Kuis</th><th>Jumlah Soal</th><th>Dibuat</th><th>Aksi</th></tr></thead>
+            <tbody>
+                {% for quiz in course.quizzes %}
+                <tr>
+                    <td style="color:#94a3b8;">{{ loop.index }}</td>
+                    <td style="font-weight:600;">{{ quiz.title }}</td>
+                    <td><span style="background:#dbeafe;color:#1d4ed8;padding:3px 10px;border-radius:99px;font-size:0.82rem;font-weight:600;">{{ quiz.questions|length }} soal</span></td>
+                    <td style="color:#94a3b8;font-size:0.85rem;">{{ quiz.created_at.strftime('%d %b %Y') }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('guru.hapus_kuis', quiz_id=quiz.id) }}"
+                            onsubmit="return confirm('Hapus kuis ini?')">
+                            <button type="submit" style="background:#fef2f2;color:#dc2626;padding:6px 12px;border-radius:8px;font-size:0.82rem;border:none;cursor:pointer;font-weight:600;">🗑️ Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+{% endfor %}
+
+{% if not courses or not courses|selectattr('quizzes')|list %}
+<div class="card">
+    <div class="empty-state">
+        <div class="icon">📭</div>
+        <p>Belum ada kuis. Buat kuis lewat menu <strong>Kelola Materi</strong>.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

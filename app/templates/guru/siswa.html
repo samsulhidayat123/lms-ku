@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Data Siswa - LMS Project.78{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('guru.dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('guru.daftar_materi') }}">📖 Kelola Materi</a>
+    <a href="{{ url_for('guru.daftar_siswa') }}" class="active">👥 Data Siswa</a>
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 28px;">
+    <h1 style="font-size: 1.6rem; font-weight: 700; color: #1e293b;">👥 Data Siswa</h1>
+    <p style="color: #64748b;">Daftar siswa yang terdaftar di sistem.</p>
+</div>
+
+<div class="card">
+    {% if siswas %}
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid #f1f5f9;">
+                    <th style="text-align:left; padding:10px; color:#64748b; font-size:0.85rem;">NAMA</th>
+                    <th style="text-align:left; padding:10px; color:#64748b; font-size:0.85rem;">USERNAME</th>
+                    <th style="text-align:left; padding:10px; color:#64748b; font-size:0.85rem;">EMAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for siswa in siswas %}
+                <tr style="border-bottom: 1px solid #f8fafc;">
+                    <td style="padding:12px 10px; font-weight:600;">{{ siswa.fullname or '-' }}</td>
+                    <td style="padding:12px 10px; color:#64748b;">{{ siswa.username }}</td>
+                    <td style="padding:12px 10px; color:#64748b;">{{ siswa.email }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div style="text-align:center; padding:40px; color:#94a3b8;">
+            <div style="font-size:3rem; margin-bottom:12px;">👤</div>
+            <p>Belum ada siswa terdaftar.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

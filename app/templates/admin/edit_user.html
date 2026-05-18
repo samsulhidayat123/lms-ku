@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Edit User - LMS Project.78{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('admin.dashboard') }}">📊 Dashboard</a>
+    <a href="{{ url_for('admin.users') }}" class="active">👥 Kelola User</a>
+    <a href="{{ url_for('admin.tambah_user') }}">➕ Tambah User</a>
+    <a href="{{ url_for('admin.materi') }}">📚 Kelola Materi</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>✏️ Edit User: @{{ target.username }}</h1>
+    <p>Ubah data akun pengguna.</p>
+</div>
+
+<div class="card" style="max-width:520px;">
+    <form method="POST">
+        <div style="margin-bottom:16px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Nama Lengkap</label>
+            <input type="text" name="fullname" value="{{ target.fullname or '' }}" required
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:16px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Email</label>
+            <input type="email" name="email" value="{{ target.email }}" required
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:16px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Role</label>
+            <select name="role" style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;background:white;box-sizing:border-box;">
+                <option value="guru"  {% if target.role=='guru'  %}selected{% endif %}>🧑‍🏫 Guru</option>
+                <option value="siswa" {% if target.role=='siswa' %}selected{% endif %}>🎒 Siswa</option>
+                <option value="admin" {% if target.role=='admin' %}selected{% endif %}>🛡️ Admin</option>
+            </select>
+        </div>
+        <div style="margin-bottom:24px;">
+            <label style="display:block;font-weight:600;color:#374151;margin-bottom:6px;font-size:0.9rem;">Password Baru <span style="color:#94a3b8;font-weight:400;">(kosongkan jika tidak diubah)</span></label>
+            <input type="password" name="password" placeholder="Isi untuk ganti password"
+                style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;outline:none;box-sizing:border-box;">
+        </div>
+        <div style="display:flex;gap:12px;">
+            <button type="submit" class="btn-primary">💾 Update</button>
+            <a href="{{ url_for('admin.users') }}" class="btn-primary" style="background:#64748b;">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

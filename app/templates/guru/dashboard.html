@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Guru - LMS Project.78{% endblock %}
+{% block page_title %}Dashboard Guru{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('guru.dashboard') }}" class="active">🏠 Dashboard</a>
+    <a href="{{ url_for('guru.daftar_materi') }}">📖 Kelola Materi</a>
+    <a href="{{ url_for('guru.daftar_kuis') }}">📝 Kuis</a>
+    <a href="{{ url_for('guru.lihat_nilai') }}">📊 Nilai Siswa</a>
+    <a href="{{ url_for('guru.daftar_siswa') }}">👥 Data Siswa</a>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<div style="background:linear-gradient(135deg,#0097a7 0%,#00796b 100%);border-radius:20px;padding:32px 36px;margin-bottom:28px;position:relative;overflow:hidden;">
+    <div style="position:absolute;width:220px;height:220px;background:rgba(255,255,255,0.07);border-radius:50%;top:-60px;right:-40px;"></div>
+    <div style="position:absolute;width:140px;height:140px;background:rgba(255,255,255,0.07);border-radius:50%;bottom:-40px;right:140px;"></div>
+    <div style="position:relative;z-index:1;">
+        <div style="color:rgba(255,255,255,0.8);font-size:0.9rem;margin-bottom:6px;">Selamat datang kembali 👋</div>
+        <h1 style="color:white;font-size:1.7rem;font-weight:800;margin-bottom:6px;">{{ user.fullname or user.username }}</h1>
+        <p style="color:rgba(255,255,255,0.8);font-size:0.92rem;">Kelola materi dan pantau perkembangan siswa kamu hari ini.</p>
+    </div>
+</div>
+
+<!-- Stats -->
+<div class="stat-grid">
+    <div class="stat-card" style="border-color:#00c6a7;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+                <div style="font-size:1.8rem;font-weight:800;color:#1e293b;">{{ courses|length }}</div>
+                <div style="color:#64748b;font-size:0.88rem;margin-top:4px;">Total Materi</div>
+            </div>
+            <div style="background:#e6faf7;padding:12px;border-radius:12px;font-size:1.5rem;">📚</div>
+        </div>
+    </div>
+    <div class="stat-card" style="border-color:#3b82f6;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+                <div style="font-size:1.8rem;font-weight:800;color:#1e293b;">{{ total_siswa }}</div>
+                <div style="color:#64748b;font-size:0.88rem;margin-top:4px;">Total Siswa</div>
+            </div>
+            <div style="background:#dbeafe;padding:12px;border-radius:12px;font-size:1.5rem;">👥</div>
+        </div>
+    </div>
+    <div class="stat-card" style="border-color:#f59e0b;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+                <div style="font-size:1.8rem;font-weight:800;color:#1e293b;">{{ courses|sum(attribute='quizzes')|list|length if courses else 0 }}</div>
+                <div style="color:#64748b;font-size:0.88rem;margin-top:4px;">Total Kuis</div>
+            </div>
+            <div style="background:#fef3c7;padding:12px;border-radius:12px;font-size:1.5rem;">📝</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<h2 style="font-size:1rem;font-weight:700;color:#1e293b;margin-bottom:14px;">⚡ Aksi Cepat</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;">
+    <a href="{{ url_for('guru.daftar_materi') }}" style="text-decoration:none;">
+        <div style="background:white;border-radius:14px;padding:18px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.06);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size:2rem;margin-bottom:8px;">📤</div>
+            <div style="font-weight:700;color:#1e293b;font-size:0.88rem;">Upload Materi</div>
+        </div>
+    </a>
+    <a href="{{ url_for('guru.daftar_kuis') }}" style="text-decoration:none;">
+        <div style="background:white;border-radius:14px;padding:18px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.06);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size:2rem;margin-bottom:8px;">📝</div>
+            <div style="font-weight:700;color:#1e293b;font-size:0.88rem;">Buat Kuis</div>
+        </div>
+    </a>
+    <a href="{{ url_for('guru.lihat_nilai') }}" style="text-decoration:none;">
+        <div style="background:white;border-radius:14px;padding:18px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.06);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size:2rem;margin-bottom:8px;">📊</div>
+            <div style="font-weight:700;color:#1e293b;font-size:0.88rem;">Lihat Nilai</div>
+        </div>
+    </a>
+    <a href="{{ url_for('guru.daftar_siswa') }}" style="text-decoration:none;">
+        <div style="background:white;border-radius:14px;padding:18px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.06);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="font-size:2rem;margin-bottom:8px;">👥</div>
+            <div style="font-weight:700;color:#1e293b;font-size:0.88rem;">Data Siswa</div>
+        </div>
+    </a>
+</div>
+
+<!-- Materi Terbaru -->
+<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h2 style="font-size:1rem;font-weight:700;color:#1e293b;">📖 Materi Saya</h2>
+        <a href="{{ url_for('guru.daftar_materi') }}" class="btn-primary" style="font-size:0.85rem;padding:8px 16px;">+ Upload Materi</a>
+    </div>
+    {% if courses %}
+    <table>
+        <thead>
+            <tr><th>Judul</th><th>Deskripsi</th><th>Kuis</th><th>Dibuat</th></tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td style="font-weight:600;">{{ course.title }}</td>
+                <td style="color:#64748b;">{{ course.description[:50] ~ '...' if course.description and course.description|length > 50 else (course.description or '-') }}</td>
+                <td><span style="background:#e6faf7;color:#0097a7;padding:3px 10px;border-radius:99px;font-size:0.8rem;font-weight:600;">{{ course.quizzes|length }} kuis</span></td>
+                <td style="color:#94a3b8;font-size:0.85rem;">{{ course.created_at.strftime('%d %b %Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <div class="icon">📭</div>
+        <p>Belum ada materi. Yuk upload materi pertama kamu!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

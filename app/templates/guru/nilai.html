@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Nilai Siswa - LMS Project.78{% endblock %}
+
+{% block sidebar %}
+    <a href="{{ url_for('guru.dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('guru.daftar_materi') }}">📖 Kelola Materi</a>
+    <a href="{{ url_for('guru.daftar_kuis') }}">📝 Kuis</a>
+    <a href="{{ url_for('guru.lihat_nilai') }}" class="active">📊 Nilai Siswa</a>
+    <a href="{{ url_for('guru.daftar_siswa') }}">👥 Data Siswa</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 Nilai Siswa</h1>
+    <p>Rekap hasil kuis semua siswa dari materi kamu.</p>
+</div>
+
+<div class="card">
+    {% if hasil %}
+    <table>
+        <thead>
+            <tr><th>#</th><th>Siswa</th><th>Materi</th><th>Kuis</th><th>Nilai</th><th>Tanggal</th></tr>
+        </thead>
+        <tbody>
+            {% for h in hasil %}
+            <tr>
+                <td style="color:#94a3b8;">{{ loop.index }}</td>
+                <td style="font-weight:600;">{{ h.siswa }}</td>
+                <td style="color:#64748b;">{{ h.materi }}</td>
+                <td style="color:#64748b;">{{ h.kuis }}</td>
+                <td>
+                    {% if h.nilai >= 80 %}
+                        <span style="background:#dcfce7;color:#16a34a;padding:4px 12px;border-radius:99px;font-weight:700;">{{ h.nilai }}</span>
+                    {% elif h.nilai >= 60 %}
+                        <span style="background:#fef3c7;color:#d97706;padding:4px 12px;border-radius:99px;font-weight:700;">{{ h.nilai }}</span>
+                    {% else %}
+                        <span style="background:#fef2f2;color:#dc2626;padding:4px 12px;border-radius:99px;font-weight:700;">{{ h.nilai }}</span>
+                    {% endif %}
+                </td>
+                <td style="color:#94a3b8;font-size:0.85rem;">{{ h.tanggal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <div class="icon">📭</div>
+        <p>Belum ada siswa yang mengerjakan kuis.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
